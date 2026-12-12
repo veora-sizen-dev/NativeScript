@@ -13,6 +13,10 @@ describe('getPlatformExtensions', () => {
 		expect(getPlatformExtensions('visionos')).toEqual(['.visionos.tsx', '.visionos.jsx', '.visionos.ts', '.visionos.js', '.ios.tsx', '.ios.jsx', '.ios.ts', '.ios.js', '.tsx', '.jsx', '.ts', '.js', '.mjs', '.json']);
 	});
 
+	it('resolves .xbox files, then .windows files, on Xbox', () => {
+		expect(getPlatformExtensions('xbox')).toEqual(['.xbox.tsx', '.xbox.jsx', '.xbox.ts', '.xbox.js', '.windows.tsx', '.windows.jsx', '.windows.ts', '.windows.js', '.tsx', '.jsx', '.ts', '.js', '.mjs', '.json']);
+	});
+
 	it('has no platform variants for an unknown platform', () => {
 		expect(getPlatformExtensions('web')).toEqual(['.tsx', '.jsx', '.ts', '.js', '.mjs', '.json']);
 	});

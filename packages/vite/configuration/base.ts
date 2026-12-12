@@ -95,6 +95,8 @@ export const baseConfig = ({ mode, flavor }: { mode: string; flavor?: string }):
 		platform = 'ios';
 	} else if (cliFlags.visionos) {
 		platform = 'visionos';
+	} else if (cliFlags.xbox) {
+		platform = 'xbox';
 	} else if (cliFlags.windows) {
 		platform = 'windows';
 	} else if (cliFlags.linux) {
@@ -224,7 +226,7 @@ export const baseConfig = ({ mode, flavor }: { mode: string; flavor?: string }):
 		throw new Error('--env.legacyInterop needs the NativeClass downlevel and cannot be combined with --env.nativeESClasses.');
 	}
 	// The legacy ns:interop lowering only targets the Android and Apple runtimes.
-	const nativeImports = cliFlags.legacyInterop && platform !== 'windows' && platform !== 'linux' ? nativescriptLegacyInterop({ platform }) : [nativescriptNativeNamespaceImports()];
+	const nativeImports = cliFlags.legacyInterop && platform !== 'windows' && platform !== 'xbox' && platform !== 'linux' ? nativescriptLegacyInterop({ platform }) : [nativescriptNativeNamespaceImports()];
 	// Dependencies are compiled JS; the source class pass has nothing to lower there.
 	const optimizeDepsNativeImports = nativeImports.filter((plugin) => plugin.name !== 'ns-legacy-interop-classes').map((plugin) => (plugin.transform ? { name: plugin.name, transform: plugin.transform as any } : plugin));
 
@@ -439,7 +441,7 @@ export const baseConfig = ({ mode, flavor }: { mode: string; flavor?: string }):
 					moduleSideEffects: (id) => {
 						if (/node_modules[\\\/]\@nativescript[\\\/]core[\\\/]/.test(id)) return true;
 						// Activity and Application files have side effects (class registration)
-						if (/\.(android|ios|visionos|windows|linux)\.(ts|js)$/.test(id)) return true;
+						if (/\.(android|ios|visionos|windows|xbox|linux)\.(ts|js)$/.test(id)) return true;
 						return null;
 					},
 				},
