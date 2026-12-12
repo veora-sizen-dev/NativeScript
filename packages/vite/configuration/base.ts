@@ -97,6 +97,8 @@ export const baseConfig = ({ mode, flavor }: { mode: string; flavor?: string }):
 		platform = 'visionos';
 	} else if (cliFlags.windows) {
 		platform = 'windows';
+	} else if (cliFlags.linux) {
+		platform = 'linux';
 	}
 	if (verbose) {
 		console.log('--------------');
@@ -222,7 +224,7 @@ export const baseConfig = ({ mode, flavor }: { mode: string; flavor?: string }):
 		throw new Error('--env.legacyInterop needs the NativeClass downlevel and cannot be combined with --env.nativeESClasses.');
 	}
 	// The legacy ns:interop lowering only targets the Android and Apple runtimes.
-	const nativeImports = cliFlags.legacyInterop && platform !== 'windows' ? nativescriptLegacyInterop({ platform }) : [nativescriptNativeNamespaceImports()];
+	const nativeImports = cliFlags.legacyInterop && platform !== 'windows' && platform !== 'linux' ? nativescriptLegacyInterop({ platform }) : [nativescriptNativeNamespaceImports()];
 	// Dependencies are compiled JS; the source class pass has nothing to lower there.
 	const optimizeDepsNativeImports = nativeImports.filter((plugin) => plugin.name !== 'ns-legacy-interop-classes').map((plugin) => (plugin.transform ? { name: plugin.name, transform: plugin.transform as any } : plugin));
 
@@ -331,10 +333,10 @@ export const baseConfig = ({ mode, flavor }: { mode: string; flavor?: string }):
 					// address to Node: dual-stack `::`, or `0.0.0.0` where IPv6
 					// can't bind. The CLI tells each device the origin to use in
 					// its `dev-server.json` (`NS_HMR_HOST` sets that, never this
-					// bind). A Windows app runs on this machine and the CLI gives it
-					// 127.0.0.1, so its server stays on loopback (no firewall prompt)
+					// bind). A Windows or Linux app runs on this machine and the CLI
+					// gives it 127.0.0.1, so its server stays on loopback (no firewall prompt)
 					// unless NS_HMR_HOST sends it elsewhere.
-					host: platform === 'windows' && !process.env.NS_HMR_HOST?.trim() ? '127.0.0.1' : true,
+					host: (platform === 'windows' || platform === 'linux') && !process.env.NS_HMR_HOST?.trim() ? '127.0.0.1' : true,
 					// The CLI picks a free port per platform session and hands
 					// it in as `NS_HMR_PORT`; that same port is in every device's
 					// origin and tunnelled with `adb reverse`, so Vite must not
@@ -437,7 +439,7 @@ export const baseConfig = ({ mode, flavor }: { mode: string; flavor?: string }):
 					moduleSideEffects: (id) => {
 						if (/node_modules[\\\/]\@nativescript[\\\/]core[\\\/]/.test(id)) return true;
 						// Activity and Application files have side effects (class registration)
-						if (/\.(android|ios|visionos|windows)\.(ts|js)$/.test(id)) return true;
+						if (/\.(android|ios|visionos|windows|linux)\.(ts|js)$/.test(id)) return true;
 						return null;
 					},
 				},
