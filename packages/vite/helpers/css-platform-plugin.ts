@@ -49,6 +49,7 @@ export function rewritePlatformCssImports(code: string, dir: string, platform: s
 function getPlatformCssExtensions(platform: string): string[] {
 	if (platform === 'android') return ['.android.css'];
 	if (platform === 'visionos') return ['.visionos.css', '.ios.css'];
+	if (platform === 'windows') return ['.windows.css'];
 	return ['.ios.css'];
 }
 

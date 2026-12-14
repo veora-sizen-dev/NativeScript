@@ -323,7 +323,7 @@ exports[`svelte configuration for android 1`] = `
     ),
     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
     new ContextExclusionPlugin(
-      /.(ios|visionos).(w+)$/
+      /.(ios|visionos|windows).(w+)$/
     ),
     /* config.plugin('DefinePlugin') */
     new CompatDefinePlugin(
@@ -340,9 +340,11 @@ exports[`svelte configuration for android 1`] = `
         __IOS__: false,
         __VISIONOS__: false,
         __APPLE__: false,
+        __WINDOWS__: false,
         'global.isAndroid': true,
         'global.isIOS': false,
         'global.isVisionOS': false,
+        'global.isWindows': false,
         process: 'global.process'
       }
     ),
@@ -718,7 +720,7 @@ exports[`svelte configuration for ios 1`] = `
     ),
     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
     new ContextExclusionPlugin(
-      /.(android|visionos).(w+)$/
+      /.(android|visionos|windows).(w+)$/
     ),
     /* config.plugin('DefinePlugin') */
     new CompatDefinePlugin(
@@ -735,9 +737,11 @@ exports[`svelte configuration for ios 1`] = `
         __IOS__: true,
         __VISIONOS__: false,
         __APPLE__: true,
+        __WINDOWS__: false,
         'global.isAndroid': false,
         'global.isIOS': true,
         'global.isVisionOS': false,
+        'global.isWindows': false,
         process: 'global.process'
       }
     ),

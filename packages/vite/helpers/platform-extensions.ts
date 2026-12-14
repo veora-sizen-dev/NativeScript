@@ -10,6 +10,8 @@ export function getPlatformSuffixes(platform: string | undefined): string[] {
 			return ['ios'];
 		case 'visionos':
 			return ['visionos', 'ios'];
+		case 'windows':
+			return ['windows'];
 		default:
 			return [];
 	}
